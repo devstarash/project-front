@@ -4,7 +4,7 @@ SELECT
     p.quarter AS "Квартал",
     SUM(CASE WHEN t.external_id = 211 THEN f.amount::numeric ELSE 0 END) AS "Сумма наличными",
     SUM(CASE WHEN t.external_id = 216 THEN f.amount::numeric ELSE 0 END) AS "Сумма безналичными",
-    SUM(CASE WHEN t.external_id NOT IN (211, 216, 218) THEN f.amount::numeric ELSE 0 END) AS "Прочие суммы",
+    SUM(CASE WHEN t.external_id NOT IN (211, 216) THEN f.amount::numeric ELSE 0 END) AS "Прочие суммы",
     COALESCE(SUM(f.receipt_count), 0) AS "Количество чеков"
 FROM public.dim_periods AS p
 LEFT JOIN public.fact_sales AS f ON f.period_id = p.id
